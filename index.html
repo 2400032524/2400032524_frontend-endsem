@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Booking Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        /* Sections */
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Event Cards */
+        .event-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            margin-bottom: 20px;
+        }
+
+        .event-card button {
+            background: #27ae60;
+            padding: 10px;
+            color: white;
+            border: none;
+            margin-top: 10px;
+            width: 120px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .event-card button:hover {
+            background: #1e8449;
+        }
+
+        /* Booking Form */
+        #booking-form {
+            display: none;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 0 10px #bbb;
+        }
+
+        input, select, textarea {
+            width: 97%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #999;
+            border-radius: 5px;
+        }
+
+        #submit-btn {
+            background: #2980b9;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 150px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #submit-btn:hover {
+            background: #1f6391;
+        }
+    </style>
+
+    <script>
+        function bookEvent(eventName) {
+            document.getElementById("booking-form").style.display = "block";
+            document.getElementById("event-name").value = eventName;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="navbar">Event Booking Portal</div>
+
+    <div class="container">
+        <h2>Available Events</h2>
+
+        <!-- Event 1 -->
+        <div class="event-card">
+            <h3>🎵 Music Concert</h3>
+            <p>Date: 22 Dec 2025</p>
+            <p>Venue: City Auditorium</p>
+            <button onclick="bookEvent('Music Concert')">Book Now</button>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="event-card">
+            <h3>📘 Technical Workshop</h3>
+            <p>Date: 05 Jan 2026</p>
+            <p>Venue: Tech Park</p>
+            <button onclick="bookEvent('Technical Workshop')">Book Now</button>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="event-card">
+            <h3>🎤 Seminar on Innovation</h3>
+            <p>Date: 15 Feb 2026</p>
+            <p>Venue: Innovation Hub</p>
+            <button onclick="bookEvent('Innovation Seminar')">Book Now</button>
+        </div>
+
+
+        <!-- Booking Form -->
+        <div id="booking-form">
+            <h2>Book Your Event</h2>
+
+            <form>
+                <label>Event Selected</label>
+                <input type="text" id="event-name" readonly>
+
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+
+                <label>Number of Tickets</label>
+                <input type="number" min="1" max="10" required>
+
+                <label>Additional Message</label>
+                <textarea placeholder="Any special requests"></textarea>
+
+                <button id="submit-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
